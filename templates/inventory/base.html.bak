@@ -1,0 +1,37 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Inventory{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'inventory/style.css' %}">
+</head>
+<body>
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <div class="logo">
+            <img src="{% static 'inventory/BBS.png' %}" alt="Logo">
+            <h2>📦 Inventory</h2>
+        </div>
+        <nav>
+            <a href="{% url 'daftar_barang' %}">📦 Daftar Barang</a>
+            <a href="{% url 'tambah_barang' %}">➕ Tambah Barang</a>
+            <a href="{% url 'transaksi_stok_masuk' %}">⬆️ Stok Masuk</a>
+            <a href="{% url 'transaksi_stok_keluar' %}">⬇️ Stok Keluar</a>
+        </nav>
+        <div class="logout">
+            {% if user.is_authenticated %}
+                <span>👤 {{ user.username }}</span>
+                <a href="{% url 'logout' %}">🚪 Logout</a>
+            {% else %}
+                <a href="{% url 'login' %}">🔑 Login</a>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- Konten -->
+    <div class="content">
+        {% block content %}{% endblock %}
+    </div>
+</body>
+</html>
